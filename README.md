@@ -13,3 +13,9 @@ Add a block like this to `trivia.json`, with a comma between it and its neighbor
 
 The answer must match one of the choices exactly. A new category or decade name
 shows up in the dropdowns automatically.
+
+## Playing offline
+
+`manifest.json`, `sw.js` and the icons let the game be added to a phone's home screen
+and played with no connection. After you change a file, open the game online once to
+download the change, then close and reopen it to see it.

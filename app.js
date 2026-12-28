@@ -149,4 +149,12 @@ document.addEventListener("DOMContentLoaded", () => {
   categorySelect.addEventListener("change", buildDeck);
 
   loadTrivia();
+
+  // Saves the game on the device so it plays offline
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").then(async () => {
+      await navigator.serviceWorker.ready;
+      $("offline").textContent = "Ready offline ✓";
+    }).catch(() => {});
+  }
 });
