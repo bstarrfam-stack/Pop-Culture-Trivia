@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pop Culture Trivia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-decade="all">
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Pop Culture Trivia</h1>
+      <p class="subtitle">Family Game Night: Through the Decades</p>
+    </header>
+
+    <section class="controls">
+      <div class="mode-toggle">
+        <button id="mode-flash" class="mode-button active">Flash Card</button>
+        <button id="mode-mc" class="mode-button">Multiple Choice</button>
+      </div>
+
+      <div class="category-select">
+        <select id="decade" aria-label="Decade">
+          <option value="all">All Decades</option>
+        </select>
+        <select id="category" aria-label="Category">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <div class="utility-buttons">
+        <button id="btn-prev">⟵ Prev</button>
+        <button id="btn-next">Next ⟶</button>
+        <button id="btn-shuffle">Shuffle ✨</button>
+      </div>
+    </section>
+
+    <main class="card">
+      <div class="card-tag" id="tag"></div>
+      <div class="card-question" id="question">Loading questions…</div>
+      <div id="flashcard-answer" class="card-answer hidden"></div>
+      <div id="mc-options" class="mc-options hidden"></div>
+      <button id="btn-reveal" class="reveal-button hidden">Reveal Answer</button>
+    </main>
+
+    <footer class="app-footer">
+      <span id="progress"></span>
+      <span id="score" class="hidden"></span>
+      <button id="btn-reset" class="hidden">Reset score</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Each decade gets its own card colors: change them here */
+body                       { --card: #5b2a86; --accent: #ffd43b; }
+body[data-decade="1970s"]  { --card: #8a4210; --accent: #ffc94d; }
+body[data-decade="1980s"]  { --card: #8f1f72; --accent: #5ff0f0; }
+body[data-decade="1990s"]  { --card: #0b6666; --accent: #ffe14d; }
+body[data-decade="2000s"]  { --card: #2b57a3; --accent: #cfe3f7; }
+body[data-decade="2010s"]  { --card: #99404e; --accent: #ffd9cf; }
+body[data-decade="2020s"]  { --card: #4d3a9e; --accent: #c4f56b; }
+
+body {
+  background: #17121f;
+  color: #faf6ff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden { display: none !important; }
+
+.app-container { width: 100%; max-width: 900px; padding: 20px; }
+
+.app-header { text-align: center; margin-bottom: 20px; }
+
+.app-header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.subtitle { color: #cbbfdc; margin-top: 4px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.mode-toggle, .category-select, .utility-buttons { display: flex; gap: 8px; }
+
+button, select {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  background: #35294a;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled), select:hover { background: #463761; }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.mode-button.active, .mode-button.active:hover,
+.reveal-button, .reveal-button:hover:not(:disabled) {
+  background: var(--accent);
+  color: #1d1428;
+  font-weight: 600;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 28px 24px;
+  min-height: 300px;
+  transition: background 0.3s;
+}
+
+.card-tag { color: var(--accent); font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+.card-question { font-size: 1.4rem; line-height: 1.35; margin-bottom: 20px; }
+.card-answer { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+
+.mc-options { display: flex; flex-direction: column; gap: 10px; }
+
+.mc-option {
+  text-align: left;
+  font-size: 1rem;
+  padding: 12px 18px;
+  border: 2px solid transparent;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.mc-option:hover:not(:disabled) { background: rgba(0, 0, 0, 0.55); }
+.mc-option:disabled { cursor: default; color: inherit; }
+.mc-option.correct { background: #1d6b34; border-color: #8ce99a; }
+.mc-option.correct::after { content: " ✓"; }
+.mc-option.incorrect { background: #8c1d1d; border-color: #ffa8a8; }
+.mc-option.incorrect::after { content: " ✗"; }
+
+.app-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  min-height: 42px;
+  margin-top: 12px;
+  color: #cbbfdc;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  body { align-items: flex-start; }
+  .controls { flex-direction: column; }
+  .controls > div > * { flex: 1; min-width: 0; }
+  .app-header h1 { font-size: 1.5rem; }
+  .card-question { font-size: 1.2rem; }
+}
